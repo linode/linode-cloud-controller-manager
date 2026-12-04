@@ -27,3 +27,7 @@
 1. [ ] Have you explained your rationale for why this feature is needed? 
 1. [ ] Have you linked your PR to an [open issue](https://blog.github.com/2013-05-14-closing-issues-via-pull-requests/)
 
+**AI Disclosure** <!-- Per https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance. Only check the boxes that apply. -->
+- [ ] I used AI assistance to help produce this contribution.
+- [ ] I have verified the AI generated code prior to submission.
+- [ ] I will engage with review comments directly and will not use AI to write my replies.
