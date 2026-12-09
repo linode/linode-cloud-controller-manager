@@ -23,6 +23,7 @@ jq = "1.8.2"
 envsubst = "1.4.3"
 "pipx:linode-cli" = "5.70.0"
 shellcheck = "0.11.0"
+"github:unpins/netcat" = { version = "1.234-2-1", bin = "nc" }
 
 [tasks.build]
 description = "Build the CCM binary"
