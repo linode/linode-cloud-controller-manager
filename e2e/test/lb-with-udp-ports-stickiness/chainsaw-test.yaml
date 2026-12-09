@@ -66,3 +66,22 @@ spec:
               fi
             check:
               ($error == null): true
+    - name: Check that the pod responds to UDP traffic through the loadbalancer
+      try:
+        - script:
+            shell: bash
+            shellArgs:
+              - -c
+            timeout: 12m
+            content: |
+              set -euo pipefail
+              source ../scripts/lib.sh
+
+              IP=$(kubectl get svc svc-test -n "$NAMESPACE" -o json | jq -r '.status.loadBalancer.ingress[0].ip')
+              echo "loadbalancer ip: $IP"
+
+              if ! retry 30 5 udp_server_reachable "$IP" 7070; then
+                fail "Pod did not respond to UDP traffic through the NodeBalancer"
+              fi
+            check:
+              ($error == null): true

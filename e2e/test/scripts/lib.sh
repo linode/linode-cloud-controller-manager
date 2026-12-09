@@ -255,3 +255,16 @@ observe_distinct_pods() {
   podnames+=("$output")
   ((${#podnames[@]} >= 2))
 }
+
+# Succeeds when a UDP test server responds through $1:$2 with the expected
+# protocol, port, and pod-name prefix. Intended to be wrapped in retry.
+udp_server_reachable() {
+  local response
+
+  response=$(printf '1\n' | nc -u -w 3 "$1" "$2") || return 1
+  jq -e --arg port ":$2" --arg prefix "${3:-test-}" '
+    .type == "udp" and
+    .serverPort == $port and
+    (.podName | startswith($prefix))
+  ' <<<"$response" >/dev/null
+}
