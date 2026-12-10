@@ -66,3 +66,14 @@ spec:
               echo "mode is none"
             check:
               ($error == null): true
+    - name: Check that the pod responds to UDP traffic through the loadbalancer
+      try:
+        - script:
+            shell: bash
+            shellArgs:
+              - -c
+            timeout: 12m
+            content: |
+              ../scripts/check-udp-server.sh
+            check:
+              ($error == null): true

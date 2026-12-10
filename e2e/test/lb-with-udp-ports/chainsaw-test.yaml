@@ -29,16 +29,25 @@ spec:
         - describe:
             apiVersion: v1
             kind: Service
+    - name: Check endpoints exist
+      try:
+        - assert:
+            resource:
+              apiVersion: v1
+              kind: Endpoints
+              metadata:
+                name: svc-test
+              (subsets[0].addresses != null): true
     - name: Check that loadbalancer ip is assigned
       try:
-      - assert:
-          resource:
-            apiVersion: v1
-            kind: Service
-            metadata:
-              name: svc-test
-            status:
-              (loadBalancer.ingress[0].ip != null): true
+        - assert:
+            resource:
+              apiVersion: v1
+              kind: Service
+              metadata:
+                name: svc-test
+              status:
+                (loadBalancer.ingress[0].ip != null): true
     - name: Fetch nodebalancer config for port 7070
       try:
         - script:
@@ -58,5 +67,16 @@ spec:
                 env LINODE_TOKEN="$LINODE_TOKEN" NBID="$nbid" ../scripts/get-nb-config.sh >/dev/null; then
                   fail "NodeBalancer config for port 7070 did not satisfy the UDP health check after 20 attempts"
               fi
+            check:
+              ($error == null): true
+    - name: Check that the pod responds to UDP traffic through the loadbalancer
+      try:
+        - script:
+            shell: bash
+            shellArgs:
+              - -c
+            timeout: 12m
+            content: |
+              ../scripts/check-udp-server.sh
             check:
               ($error == null): true
