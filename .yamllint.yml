@@ -1,0 +1,9 @@
+---
+ignore:
+  # These files contain Go template directives; helm-lint checks the chart.
+  - /deploy/chart/templates/
+
+rules:
+  key-duplicates: enable
+  trailing-spaces: enable
+  new-line-at-end-of-file: enable

@@ -59,7 +59,7 @@ spec:
               echo "Updating NodeBalancer stickiness"
 
               kubectl annotate --overwrite svc svc-test -n $NAMESPACE service.beta.kubernetes.io/linode-loadbalancer-default-stickiness=source_ip
-              
+
               if ! retry_jq 12 10 'select(.stickiness == "source_ip")' \
                 env LINODE_TOKEN="$LINODE_TOKEN" NBID="$nbid" ../scripts/get-nb-config.sh >/dev/null; then
                   fail "Stickiness was not updated to source_ip after 12 attempts"

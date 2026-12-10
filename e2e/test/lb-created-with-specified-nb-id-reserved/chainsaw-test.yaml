@@ -54,13 +54,13 @@ spec:
               fi
               LABEL="ccm-$(head /dev/urandom | tr -dc 'a-z0-9' | head -c 5)"
               data=$(KUBECONFIG=$KUBECONFIG NAMESPACE=$NAMESPACE LINODE_TOKEN=$LINODE_TOKEN LABEL=$LABEL REGION=$LINODE_REGION ../scripts/get-nb-create-data.sh svc-dummy)
-              
+
               payload=$(echo "$data" | jq --arg key "ipv4" --arg value "$reserved_ip" '.[$key] = $value')
-              
+
               id_re='^[0-9]+$'
 
               nb_id=$(create_nodebalancer "$payload")
-              
+
               if ! [[ $nb_id =~ $id_re ]]; then
                   fail "Nodebalancer ID [$nb_id] is incorrect, failed to create nodebalancer"
               fi
@@ -139,7 +139,7 @@ spec:
               (loadBalancer.ingress[0].ip != null): true
     - name: get service ip and compare with reserved ip
       try:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c
