@@ -166,7 +166,7 @@ Some tests require a CAPL management cluster to add nodes or configure routes. T
 
 ## YAML lint
 
-Run `mise run yaml-lint` to check tracked YAML files, including Chainsaw
+Run `mise run yamllint` to check tracked YAML files, including Chainsaw
 tests and fixtures. Helm templates under `deploy/chart/templates/` contain
 Go template syntax; check those with `mise run helm-lint`.
 

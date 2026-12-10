@@ -85,7 +85,7 @@ jobs:
         run: mise run lint
 
       - name: YAML lint
-        run: mise run yaml-lint
+        run: mise run yamllint
 
       - name: Chainsaw lint
         run: mise run chainsaw-lint

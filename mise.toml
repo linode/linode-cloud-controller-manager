@@ -93,9 +93,9 @@ run = "make vet"
 description = "Run golangci-lint"
 run = "make lint"
 
-[tasks.yaml-lint]
+[tasks.yamllint]
 description = "Lint Git-tracked YAML files"
-run = "make yaml-lint"
+run = "make yamllint"
 
 [tasks.chainsaw-lint]
 description = "Validate the Chainsaw configuration and every E2E test manifest."

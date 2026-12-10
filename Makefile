@@ -80,8 +80,8 @@ vet: fmt
 lint:
 	golangci-lint run -c .golangci.yml
 
-.PHONY: yaml-lint
-yaml-lint: ## Lint Git-tracked YAML files.
+.PHONY: yamllint
+yamllint: ## Lint Git-tracked YAML files.
 	bash -o pipefail -c 'git ls-files -z -- "*.yaml" "*.yml" | xargs -0 yamllint --strict --'
 
 .PHONY: chainsaw-lint
