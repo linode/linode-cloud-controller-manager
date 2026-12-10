@@ -50,7 +50,7 @@ spec:
         - describe:
             apiVersion: v1
             kind: Service
-      cleanup: 
+      cleanup:
         - script:
             shell: bash
             shellArgs:
@@ -88,7 +88,7 @@ spec:
               message: "Error syncing load balancer: failed to ensure load balancer: [400] IPv4 address is not reserved"
     - name: get service ip and compare with unreserved ip
       try:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c

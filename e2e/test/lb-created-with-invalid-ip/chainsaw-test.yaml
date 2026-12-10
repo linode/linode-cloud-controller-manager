@@ -88,7 +88,7 @@ spec:
               "(contains(message, 'Error syncing load balancer: failed to ensure load balancer: [400] Invalid IPv4 address'))": true
     - name: get service ip and compare with invalid ip
       try:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c
@@ -112,4 +112,4 @@ spec:
               echo "{\"invalid_ip\": $invalid_ip}"
             check:
               ($error == null): true
-              
+

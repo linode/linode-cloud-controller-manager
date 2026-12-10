@@ -48,7 +48,7 @@ spec:
             content: |
               set -euo pipefail
               source ../scripts/lib.sh
-              
+
               echo "Starting e2e test"
 
               nbid=$(KUBECONFIG=$KUBECONFIG NAMESPACE=$NAMESPACE LINODE_TOKEN=$LINODE_TOKEN ../scripts/get-nb-id.sh)

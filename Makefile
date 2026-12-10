@@ -80,6 +80,10 @@ vet: fmt
 lint:
 	golangci-lint run -c .golangci.yml
 
+.PHONY: yamllint
+yamllint: ## Lint Git-tracked YAML files.
+	bash -o pipefail -c 'git ls-files -z -- "*.yaml" "*.yml" | xargs -0 yamllint --strict --'
+
 .PHONY: chainsaw-lint
 chainsaw-lint: ## Validate the Chainsaw configuration and every test manifest.
 	chainsaw lint configuration --file .chainsaw.yaml

@@ -45,17 +45,17 @@ spec:
               # Process each node
               for node in $nodes; do
                   echo "Checking node: $node"
-                  
+
                   # Get pod CIDR and instance ID
                   pod_cidr=$(kubectl get node "$node" -o jsonpath='{.spec.podCIDR}')
                   instance_id=$(kubectl get node "$node" -o jsonpath='{.spec.providerID}' | sed 's/linode:\/\///')
-                  
+
                   echo "  Pod CIDR: $pod_cidr"
                   echo "  Instance ID: $instance_id"
-                  
+
                   # Get interface details for this config
                   interfaces=$(linode_cli linodes configs-list "$instance_id" --json | jq -ce '.[0].interfaces')
-                  
+
                   # Check if pod CIDR is in the VPC interface IP ranges
                   if echo "$interfaces" | jq -e --arg cidr "$pod_cidr" '.[] | select(.purpose == "vpc") | .ip_ranges[] | select(. == $cidr)' > /dev/null; then
                       echo "Pod CIDR found in VPC interface configuration"
@@ -65,7 +65,7 @@ spec:
                       echo "$interfaces" | jq '.[] | select(.purpose == "vpc")'
                       fail "Pod CIDR $pod_cidr is missing from node $node VPC interface configuration"
                   fi
-                  
+
                   echo "---"
               done
 
@@ -83,7 +83,7 @@ spec:
               source ../scripts/lib.sh
 
               # Use last node to change its label
-              node=$(kubectl get nodes -o jsonpath='{.items[-1].metadata.name}')  
+              node=$(kubectl get nodes -o jsonpath='{.items[-1].metadata.name}')
               if [ -z "$node" ]; then
                   fail "No nodes found in cluster"
               fi

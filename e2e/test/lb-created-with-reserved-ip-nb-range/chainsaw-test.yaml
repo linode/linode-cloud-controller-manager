@@ -92,14 +92,14 @@ spec:
             check:
               ($error == null): true
         - apply:
-            file: create-pods-services.yaml 
+            file: create-pods-services.yaml
       catch:
         - describe:
             apiVersion: v1
             kind: Pod
         - describe:
             apiVersion: v1
-            kind: Service  
+            kind: Service
       cleanup:
         - script:
             shell: bash
@@ -159,7 +159,7 @@ spec:
               (loadBalancer.ingress[0].ip != null): true
     - name: get service ip and compare with reserved ip
       try:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c
@@ -196,4 +196,4 @@ spec:
               fi
             check:
               ($error == null): true
-      
+

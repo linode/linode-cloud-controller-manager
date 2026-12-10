@@ -30,7 +30,7 @@ spec:
               #!/bin/bash
 
               reserved_ip=$(create_reserved_ip)
-              
+
               create_cm=$(kubectl -n $NAMESPACE create configmap reserved-ip-config --from-literal=ReservedIP=$reserved_ip --from-literal=UnreservedIP="100.10.10.10" -o yaml --dry-run=client | kubectl apply -f -)
               if [[ "$create_cm" != "configmap/reserved-ip-config created" ]]; then
                 fail "Unable to create configmap. Error: $create_cm"
@@ -53,7 +53,7 @@ spec:
             apiVersion: v1
             kind: Service
       cleanup:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c
@@ -118,7 +118,7 @@ spec:
               if [ -z "$unreserved_ip" ]; then
                   fail "No unreserved ip found in configmap"
               fi
-              
+
               patch=$(kubectl patch service svc-test -n $NAMESPACE --patch "{
                 \"metadata\": {
                   \"annotations\": {
@@ -149,7 +149,7 @@ spec:
               "(contains(message, $ip.unreserved_ip) && contains(message, $ip.reserved_ip))": true
     - name: get service ip and compare with reserved ip
       try:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c
@@ -161,7 +161,7 @@ spec:
               if [ -z "$reserved_ip" ]; then
                   fail "No reserved ip found in configmap"
               fi
-              
+
               service_ip=$(kubectl get svc svc-test -n $NAMESPACE -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
               if [ -z "$service_ip" ]; then
                   fail "No service ip found for service svc-test"
@@ -175,4 +175,4 @@ spec:
               fi
             check:
               ($error == null): true
-              
+

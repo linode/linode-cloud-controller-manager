@@ -164,6 +164,12 @@ The E2E manifests use labels to select compatible scenarios:
 
 Some tests require a CAPL management cluster to add nodes or configure routes. They are intentionally excluded from the `lke` selector.
 
+## YAML lint
+
+Run `mise run yamllint` to check tracked YAML files, including Chainsaw
+tests and fixtures. Helm templates under `deploy/chart/templates/` contain
+Go template syntax; check those with `mise run helm-lint`.
+
 ## Chainsaw schema validation
 
 Run the Chainsaw configuration and test-manifest checks without a cluster:
