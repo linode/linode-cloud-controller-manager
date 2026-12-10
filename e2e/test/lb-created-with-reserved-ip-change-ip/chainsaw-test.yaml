@@ -37,7 +37,7 @@ spec:
               fi
 
               reserved_ip2=$(create_reserved_ip)
-              
+
               if ! kubectl -n $NAMESPACE patch configmap reserved-ip-config --type merge -p "{\"data\":{\"ReservedIP2\":\"$reserved_ip2\"}}" >/dev/null; then
                 fail "Unable to update configmap"
               fi
@@ -59,7 +59,7 @@ spec:
         - describe:
             apiVersion: v1
             kind: Service
-      cleanup: 
+      cleanup:
         - script:
             shell: bash
             shellArgs:
@@ -126,7 +126,7 @@ spec:
               if [ -z "$reserved_ip2" ]; then
                   fail "No reserved ip found in configmap"
               fi
-              
+
               patch=$(kubectl patch service svc-test -n $NAMESPACE --patch "{
                 \"metadata\": {
                   \"annotations\": {
@@ -157,7 +157,7 @@ spec:
               "(contains(message, $ip.reserved_ip2) && contains(message, $ip.reserved_ip))": true
     - name: get service ip and compare with reserved ip
       try:
-        - script: 
+        - script:
             shell: bash
             shellArgs:
               - -c
@@ -183,4 +183,4 @@ spec:
               fi
             check:
               ($error == null): true
-              
+
