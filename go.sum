@@ -413,8 +413,8 @@ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+
 k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
 k8s.io/kubelet v0.35.4 h1:g/qX1F6PdJQYzAzje3BDRGGEAmeYiiRi9QlLuyliRyw=
 k8s.io/kubelet v0.35.4/go.mod h1:T3X1s+/TM23j8j3hjIem0PCBoSc7VNaKDyOkzAHUiDU=
-k8s.io/kubernetes v1.36.5 h1:bLFTShnoNlRCkuYqoSIwgU7Ozf47DsOAiwOekTHpZJw=
-k8s.io/kubernetes v1.36.5/go.mod h1:ZyLkHB4+fxSZ4LqpShPGJhikj4ngJaYAFlaZKs7goP4=
+k8s.io/kubernetes v1.36.8 h1:qDZI4QYc3t2Uzh7VvNDrTanpG2lw+P6MwpWVZMU8WaA=
+k8s.io/kubernetes v1.36.8/go.mod h1:6BsXT+1vdS9vb827YtxxPK0P/pIwmmF4m91EseUCV7k=
 k8s.io/streaming v0.36.8 h1:33jJObgIYk5VfgPTCxRPrkeFtjXokun6V+Qwu1iG/ZA=
 k8s.io/streaming v0.36.8/go.mod h1:vbJkLD3sxXE/qtUoDmzSIuylJDLh6VIv97nbqECti8A=
 k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3 h1:jVkFFVfXdXP74B/zbO3hM3hpSFD0xvhQ5U686DPurkE=
