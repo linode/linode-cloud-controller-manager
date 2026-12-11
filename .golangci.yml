@@ -141,6 +141,7 @@ linters:
           - cyclop
           - dupl
           - errcheck
+          - errchkjson
           - gocognit
           - goconst
           - gocritic
