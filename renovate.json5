@@ -94,9 +94,9 @@
       "groupName": "mise tools",
     },
     {
-      "description": "Group Go version and golangci-lint which needs to update with Go version bumps",
+      "description": "Group Go version bumps with golangci-lint and golang.org modules",
       "matchManagers": ["mise", "gomod"],
-      "matchDepNames": ["go", "golangci-lint"],
+      "matchDepNames": ["go", "golangci-lint", "golang.org/**"],
       "groupName": "go version",
       "groupSlug": "go-version",
     }
