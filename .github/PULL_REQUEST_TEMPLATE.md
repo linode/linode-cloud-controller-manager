@@ -1,4 +1,4 @@
-<!-- If this is your first PR, welcome! Please make sure you read the [contributing guidelines](.github/CONTRIBUTING.md). -->
+ <!-- If this is your first PR, welcome! Please make sure you read the [contributing guidelines](../CONTRIBUTING.md). -->
 <!-- Ensure your PR title complies with the following guidelines
     1. All PRs titles should start with one of the following prefixes
          - `[fix]` for PRs related to bug fixes and patches
@@ -11,23 +11,23 @@
    2. if a PR introduces a breaking change it should include `[breaking]` in the title
    3. if a PR introduces a deprecation it should include `[deprecation]` in the title
 -->
-### General:
+**What this PR does / why we need it**:
 
-* [ ] Have you removed all sensitive information, including but not limited to access keys and passwords?
-* [ ] Have you checked to ensure there aren't other open or closed [Pull Requests](../../pulls) for the same bug/feature/question?
+**Special notes for your reviewer**:
 
-### Pull Request Guidelines:
+**TODOs**:
+<!-- Put an "X" character inside the brackets of each completed task. Some may be optional depending on the PR. -->
 
-1. [ ] Does your submission pass tests?
-1. [ ] Have you added tests? 
-1. [ ] Are you addressing a single feature in this PR? 
-1. [ ] Are your commits atomic, addressing one change per commit?
-1. [ ] Are you following the conventions of the language? 
-1. [ ] Have you saved your large formatting changes for a different PR, so we can focus on your work?
-1. [ ] Have you explained your rationale for why this feature is needed? 
-1. [ ] Have you linked your PR to an [open issue](https://blog.github.com/2013-05-14-closing-issues-via-pull-requests/)
+- [ ] squashed commits
+- [ ] includes documentation
+- [ ] adds unit tests
+- [ ] adds or updates e2e tests
 
 **AI Disclosure** <!-- Per https://www.kubernetes.dev/docs/guide/pull-requests/#ai-guidance. Only check the boxes that apply. -->
 - [ ] I used AI assistance to help produce this contribution.
 - [ ] I have verified the AI generated code prior to submission.
 - [ ] I will engage with review comments directly and will not use AI to write my replies.
+
+### **Required for external contributors**
+**Which issue(s) this PR fixes** *(e.g. `fixes #<issue number>`, will close the issue when PR gets merged)*:
+Fixes #
